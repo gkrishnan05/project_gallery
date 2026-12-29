@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b3a">
+  <title>SAMS · Flight Operations</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <script defer src="{{ url_for('static', filename='operations.js') }}"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell top-inner">
+      <div class="identity">
+        <span class="logo" aria-hidden="true">✈</span>
+        <div><strong>SAMS</strong><span>Airline management</span></div>
+      </div>
+      <span class="edition"><span class="indicator"></span> Operations workspace</span>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="banner">
+      <div class="banner-copy">
+        <div class="eyebrow light">SIMPLE AIRLINE MANAGEMENT SYSTEM</div>
+        <h1>Flight operations</h1>
+        <p>Manage airline records, run procedures, and explore live database views.</p>
+      </div>
+      <svg class="flight-art" viewBox="0 0 380 170" aria-hidden="true">
+        <defs><pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#8ac8ca" opacity=".35"/></pattern></defs>
+        <rect width="380" height="170" fill="url(#dots)"/>
+        <g fill="none" stroke="#86c8c5" opacity=".45"><circle cx="244" cy="86" r="72"/><ellipse cx="244" cy="86" rx="36" ry="72"/><path d="M172 86H316M181 52H307M181 120H307"/></g>
+        <path d="M38 133 Q140 15 330 44" stroke="#b6e8d7" stroke-width="2" stroke-dasharray="5 5" fill="none"/>
+        <g transform="translate(321 33) rotate(12)" fill="#b6e8d7"><path d="M0 11L15 7 9 0 13 0 24 7 35 6 38 9 23 12 13 22 9 22 15 13 4 15Z"/></g>
+        <g fill="#b6e8d7"><circle cx="38" cy="133" r="4"/><circle cx="180" cy="59" r="4"/></g>
+      </svg>
+    </section>
+    <div class="workspace">
+      <div class="section-heading"><div class="eyebrow">CONTROL PANEL</div><h2>Database workspace</h2></div>
+      <div class="tabs" role="tablist" aria-label="Database tools">
+        <button id="procedureTab" role="tab" aria-selected="true" aria-controls="procedurePanel" tabindex="0">Stored procedures</button>
+        <button id="viewTab" role="tab" aria-selected="false" aria-controls="viewPanel" tabindex="-1">Database views</button>
+      </div>
+      <section id="procedurePanel" role="tabpanel" aria-labelledby="procedureTab">
+        <div class="panel">
+          <div class="panel-heading"><span class="step">01</span><div><h3>Run a procedure</h3><p>Choose an operation and provide its input parameters.</p></div></div>
+          <form id="procedureForm">
+            <label for="procSelect">Stored procedure</label>
+            <select id="procSelect" required><option value="">Select a procedure</option></select>
+            <p id="procHint" class="hint">Choose an operation to see its parameters.</p>
+            <div id="paramContainer" class="parameters"></div>
+            <button class="action" id="runProcBtn" disabled type="submit">Run procedure <span aria-hidden="true">→</span></button>
+          </form>
+        </div>
+        <div class="panel results"><div class="panel-heading"><span class="step">02</span><div><h3>Procedure output</h3><p>Response from the database operation.</p></div></div>
+          <div id="outputContainer" class="result-body" aria-live="polite"><p class="empty">Run a procedure to see its response here.</p></div>
+        </div>
+      </section>
+      <section id="viewPanel" role="tabpanel" aria-labelledby="viewTab" hidden>
+        <div class="panel">
+          <div class="panel-heading"><span class="step">01</span><div><h3>Explore a view</h3><p>Retrieve a read-only view of airline records.</p></div></div>
+          <form id="viewForm">
+            <label for="viewSelect">Database view</label>
+            <select id="viewSelect" required><option value="">Select a view</option></select>
+            <p class="hint">Select a view to display its current rows.</p>
+            <button class="action" id="runViewBtn" disabled type="submit">Fetch view <span aria-hidden="true">→</span></button>
+          </form>
+        </div>
+        <div class="panel results"><div class="panel-heading"><span class="step">02</span><div><h3 id="viewHeading">View results</h3><p id="rowCount">Database records appear below.</p></div></div>
+          <div id="viewContainer" class="result-body table-scroll" aria-live="polite"><p class="empty">Fetch a view to see its records here.</p></div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="shell">SAMS <span>·</span> Flight operations workspace</footer>
+</body>
+</html>
